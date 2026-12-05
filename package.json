@@ -1,0 +1,20 @@
+{
+  "name": "hammadde-stok-takip",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sürekli envanter yöntemleri için etkileşimli eğitim uygulaması",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test",
+    "check": "npm test && npm run build"
+  },
+  "devDependencies": {
+    "vite": "8.4.1"
+  }
+}

@@ -1,0 +1,202 @@
+  :root{
+    --bg:#f7f7f9; --card:#fff; --ink:#111; --muted:#6b7280; --line:#e5e7eb; --brand:#0f172a; --warn:#b45309;
+    --grid:#cbd5e1; --head:#f3f4f6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
+  .container{max-width:1200px;margin:20px auto;padding:0 16px}
+  h1{font-size:22px;margin:0 0 10px}
+
+  /* toolbar (SABİT ÜSTTE) */
+  .toolbar{
+    position: sticky; top: 0; z-index: 1000;
+    display:flex; gap:8px; align-items:center; flex-wrap:wrap;
+    background: rgba(255,255,255,.96);
+    border:1px solid var(--line); border-radius:12px; padding:10px;
+    backdrop-filter: blur(3px); box-shadow: 0 2px 6px rgba(0,0,0,.06);
+  }
+  select,button,input[type="checkbox"]{height:36px}
+  select,button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:0 10px;cursor:pointer}
+  button[disabled],select[disabled]{opacity:.55;cursor:not-allowed}
+  .btn{font-weight:600}
+  .btn.primary{background:var(--brand);color:#fff;border-color:transparent}
+  .btn.warn{background:#fff;border-color:#fbbf24}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12px;margin-left:6px}
+  .chk{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+
+  /* cards */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .quickSplit{position:relative;display:inline-flex;flex-shrink:0;margin-left:auto}
+  #btnQuickCreate{border-radius:8px 0 0 8px;padding:0 12px}
+  .quickMenuToggle{width:34px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:0 8px 8px 0;margin-left:-1px}
+  .quickMenu{position:absolute;top:calc(100% + 8px);right:0;z-index:1100;min-width:270px;max-width:calc(100vw - 56px);padding:6px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(15,23,42,.14)}
+  .quickMenu:not([hidden]){display:grid;gap:3px}
+  .quickMenu button{height:auto;min-height:48px;border:0;padding:9px 10px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .quickMenu button:not(:disabled):hover,.quickMenu button[aria-pressed="true"]{background:#eff6ff}
+  .quickMenu strong{font-size:14px;letter-spacing:.06em}
+  .quickMenu small{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+  .quickDefault{font-size:11px;color:#475569;background:#f1f5f9;border-radius:4px;padding:3px 5px}
+  .stockSelection{display:flex;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+  .stockChoices{display:flex;align-items:center;flex-wrap:wrap;gap:10px;flex:1;min-width:220px}
+  .selectionField{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+  .inventoryHint{color:var(--muted);font-size:14px;margin:8px 0 0}
+  #stockTypeHint{font-size:13px;color:var(--muted);flex-basis:100%}
+  .mt12{margin-top:12px}
+  .label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+
+  /* Soru alanı */
+  #questionCurrent{
+    font-size:15px;margin:6px 0 0;
+    padding:8px; border:1px dashed var(--line); border-radius:8px;
+  }
+  #questionCurrent.active{
+    background:#FFF1D6;            /* açık turuncu */
+    border-color:#FBBF24;
+  }
+  .questionInput{font:inherit;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:6px;min-height:36px;max-width:100%;vertical-align:baseline}
+  .questionQty{width:9ch}
+  .questionPrice{width:14ch}
+  .questionInput[aria-invalid="true"]{border-color:#b91c1c}
+  .questionError{color:#b91c1c;font-size:14px;margin-top:6px}
+  .questionError:not([hidden]){display:block}
+  .qlog{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+  .qlog h4{margin:0 0 6px;font-size:13px;color:var(--muted)}
+  .qitem{font-variant-numeric:tabular-nums;border:1px dashed var(--line);border-radius:8px;padding:6px;margin:6px 0;background:#fff}
+  .qitem.active{ background:#FFF1D6; border-color:#FBBF24; }
+
+  /* stok kartı */
+  table{width:100%;border-collapse:separate;border-spacing:0}
+  th,td{padding:6px 8px;font-size:14px;vertical-align:top}
+  thead th{background:var(--head);border-bottom:1px solid var(--line)}
+  tbody tr{border-bottom:1px solid var(--line)}     /* işlem ayıran ince çizgi */
+  .mono{font-variant-numeric:tabular-nums}
+  .right{text-align:right}
+  .sumrow{font-weight:700;background:#fafafa}
+  .gstart{border-left:1px solid var(--grid)}
+  .gend{border-right:1px solid var(--grid)}
+  thead .gstart, thead .gend{border-top:1px solid var(--grid)}
+  #stockTable{border-collapse:collapse}
+  #stockTable th,#stockTable td{border:1px solid var(--grid)}
+  #stockBody .operationOdd{background:#f0f6ff}
+  #stockBody .operationEven{background:#f7f8fa}
+  #stockBody .operationStart td{border-top:1.5px solid #94a3b8}
+  #stockBody .operationEnd td{border-bottom:1.5px solid #94a3b8}
+  #stockBody td:first-child,#periodBalanceBody td:first-child{border-left:1.5px solid #94a3b8}
+  #stockBody td:last-child,#periodBalanceBody td:last-child{border-right:1.5px solid #94a3b8}
+  #periodBalanceBody .periodBalanceLayer{background:#f8fafc}
+  #periodBalanceBody .periodBalanceLayer td:nth-child(n+8){background:#fff1db}
+  #periodBalanceBody tr:first-child td{border-top:1.5px solid #94a3b8}
+  #periodBalanceBody tr:last-child td{border-bottom:1.5px solid #94a3b8}
+  #stockTable .subtotal,#stockTable .sumrow td{color:#0f172a;font-weight:700}
+
+  /* alt blok – muhasebe + T hesabı */
+  .bottomGrid{display:grid;grid-template-columns:0.55fr 0.45fr;gap:12px}
+
+  /* muhasebe – tek gri başlık satırı */
+  .jwrap{border:1px dashed var(--line);border-radius:10px;padding:8px;margin:8px 0}
+  .jtable{width:100%;min-width:440px;table-layout:fixed}
+  .jtable .jamount{width:100px}
+  .jaccountHeading{display:grid;grid-template-columns:auto 1fr;gap:8px;text-align:left}
+  .jaccountHeading span:last-child{text-align:center}
+  .jtable th,.jtable td{padding:4px 6px}
+  .jtable thead th{padding-top:6px;padding-bottom:6px}
+  .jtable thead th:first-child{border-radius:6px 0 0 6px}
+  .jtable thead th:last-child{border-radius:0 6px 6px 0}
+  .jtable td:nth-child(2), .jtable td:nth-child(3){text-align:right}
+  .indentCR{display:inline-block;padding-left:5ch}
+
+  /* T hesabı */
+  .ttitle{font-weight:700;text-align:center;margin:6px 0 8px}
+  .tbox{border:2px solid #000}
+  .trow{display:grid;grid-template-columns:1fr 1fr;min-height:26px}
+  .trow > div{padding:6px 8px}
+  .tcolL{border-right:2px solid #000}
+  .thead{font-weight:700;background:var(--head);border-bottom:2px solid #000}
+  .thead .tcolL{border-right:2px solid #000}
+  .tmono{font-variant-numeric:tabular-nums}
+  .tfoot{border-top:2px solid #000}
+  .tbal{border-top:1px solid #000}
+  .tright{text-align:right}
+
+  /* Dar ekranlarda tablo kendi alanında kayar. */
+  .tableScroll{overflow-x:auto}
+  #stockTable{min-width:760px}
+  .bottomGrid > .card{min-width:0;overflow-x:auto}
+  #methodResults{margin-top:12px}
+  .comparisonToolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+  .comparisonSummary{font-size:14px;font-weight:600;color:#334155;margin:0 0 10px}
+  .comparisonTable{border-collapse:collapse;min-width:560px}
+  .comparisonTable th,.comparisonTable td{border:1px solid var(--line);padding:10px 12px}
+  .comparisonTable thead th{font-size:13px;color:#475569}
+  .comparisonTable .systemHeading{background:#f8fafc;text-align:left;vertical-align:middle;width:120px}
+  .comparisonTable .methodName{text-align:left;font-weight:500;background:transparent}
+  .comparisonTable td{white-space:nowrap;font-weight:600}
+  .comparisonTable tbody + tbody tr:first-child > *{border-top:2px solid #cbd5e1}
+  .comparisonTable .selectedMethod{background:#eff6ff}
+  .comparisonBadge{display:inline-block;border-radius:4px;background:#dbeafe;color:#1e40af;font-size:12px;padding:2px 5px;white-space:nowrap}
+  .comparisonCaption{text-align:left;font-size:14px;color:var(--muted);padding-bottom:10px}
+  .comparisonNote{font-size:13px;line-height:1.5;color:var(--muted);margin:10px 0 0}
+  :focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+  @media(max-width:760px){
+    .bottomGrid{grid-template-columns:1fr}
+    .toolbar{position:static}
+    #method{max-width:100%;min-width:0}
+    h1{font-size:20px}
+  }
+  @media print{
+    @page{size:A4 portrait;margin:10mm}
+    body{background:#fff;color:#111;font-size:10pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    .container{width:100%;max-width:none;margin:0;padding:0}
+    h1{font-size:15pt;margin:0 0 3mm}
+    .toolbar,.stockSelection,.comparisonToolbar{display:none}
+    .card{padding:3mm;border-radius:0;box-shadow:none;break-inside:auto}
+    .label,.inventoryHint,.comparisonNote,.comparisonCaption{font-size:8.5pt}
+    .tableScroll,.bottomGrid > .card{overflow:visible}
+    .bottomGrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:4mm;align-items:start;break-before:page;page-break-before:always;break-inside:avoid;page-break-inside:avoid;margin-top:0}
+    .bottomGrid > .card{padding:0;border:0}
+    .qitem,.jwrap,.tbox{break-inside:avoid;page-break-inside:avoid}
+    .questionCard > .label,#questionCurrent{display:none}
+    .questionCard{border:0;padding:0}
+    .questionCard:has(#questionLog:empty){display:none}
+    .questionCard .qlog{margin:0;padding:0;border:0}
+    .questionCard .qitem{font-size:9pt;line-height:1.3;margin:0 0 1mm;padding:0;border:0;border-radius:0;background:transparent}
+    #stockTable{width:100%;min-width:0;max-width:100%;table-layout:fixed}
+    #stockTable .stockOpColumn{width:6%}
+    #stockTable .stockQtyColumn{width:8%}
+    #stockTable .stockPriceColumn{width:9%}
+    #stockTable .stockAmountColumn{width:14.333333%}
+    #stockTable th,#stockTable td{font-size:7.5pt;line-height:1.25;padding:1.2mm .5mm;vertical-align:middle}
+    #stockTable td{white-space:nowrap;word-break:normal;overflow-wrap:normal}
+    #stockTable td:first-child{white-space:normal}
+    #stockTable thead{display:table-header-group}
+    #stockTable tfoot{display:table-row-group}
+    #stockTable tr{break-inside:avoid;page-break-inside:avoid}
+    #periodBalanceBody{break-inside:avoid;page-break-inside:avoid}
+    .jtable,.comparisonTable{min-width:0;width:100%}
+    .methodResultsCard{width:calc(60% - 2.4mm);break-inside:avoid;page-break-inside:avoid}
+    .comparisonTable{table-layout:fixed}
+    .comparisonTable th,.comparisonTable td{font-size:7.2pt;line-height:1.25;padding:1mm .5mm}
+    .comparisonTable thead th:nth-child(1){width:23%}
+    .comparisonTable thead th:nth-child(2){width:27%}
+    .comparisonTable thead th:nth-child(n+3){width:25%}
+    .comparisonTable .systemHeading{width:auto}
+    .comparisonBadge{font-size:6.5pt;padding:.3mm .5mm}
+    .methodResultsCard .comparisonSummary,.methodResultsCard .comparisonCaption,.methodResultsCard .comparisonNote{font-size:7.5pt;line-height:1.3}
+    .jwrap{padding:1mm;margin:1.5mm 0;border:0;border-radius:0}
+    .jtable .jamount{width:23mm}
+    .jtable th,.jtable td{font-size:7.2pt;line-height:1.2;padding:.6mm .5mm;vertical-align:top}
+    .jtable thead th{padding-top:.8mm;padding-bottom:.8mm}
+    .jaccountHeading{display:block}
+    .jaccountHeading span:first-child{display:none}
+    .jaccountHeading span:last-child{text-align:left}
+    .jtable td:first-child{overflow-wrap:anywhere}
+    .indentCR{display:block;padding-left:2ch}
+    .jtable td:nth-child(n+2),.tmono{white-space:nowrap}
+    .ttitle{font-size:8pt;line-height:1.25;margin:1.5mm 0}
+    .trow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:5mm}
+    .trow > div{font-size:7.2pt;line-height:1.25;padding:1mm .6mm}
+    .trow > .tmono{white-space:normal}
+    .tbal > .tcolL{grid-column:1 / -1;border-right:0}
+    .tbal > div:empty{display:none}
+    .questionInput{min-height:0;height:auto;padding:0;border:0;background:transparent}
+  }
